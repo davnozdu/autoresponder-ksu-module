@@ -6,6 +6,10 @@ name: CI checks
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - '.github/FUNDING.yml'
+      - 'LICENSE*'
   pull_request:
     branches: [ main ]
 
