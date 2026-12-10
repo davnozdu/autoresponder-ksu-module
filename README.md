@@ -1,5 +1,7 @@
 # Auto SMS/Call Responder — KernelSU module
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
+
 Контекст для следующих LLM по работе shell-хоста и отказу от `meta-overlayfs`: [AGENTS.md](AGENTS.md).
 
 Модуль-обёртка для приложения-автоответчика (`com.davnozdu.autoresponder`).
@@ -173,3 +175,13 @@ OnePlus 15 (CPH2745), Android 16 / OxygenOS V16.1.0, KernelSU-Next. Роль `CA
 
 ## Связанный репозиторий
 Приложение: https://github.com/davnozdu/autoresponder-app
+
+## Поддержать проект
+
+Проект делается один, в свободное время и бесплатно. Если он сэкономил вам время —
+можно отблагодарить:
+
+- **GitHub Sponsors**: https://github.com/sponsors/davnozdu — разово или ежемесячно
+- **PayPal**: https://paypal.me/davnozdu
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
