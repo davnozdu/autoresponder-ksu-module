@@ -101,6 +101,20 @@ stop_play() {
   pkill -f "$BIN" 2>/dev/null
 }
 
+# NoiseAnd (отдельный модуль) во время сотового звонка подаёт очищенный голос в тот же
+# incall-music и выключает прямой микрофон в линии (voice_translation_mode=11). Перед
+# приветствием просим его уступить линию: флаг yield, затем ждём, пока его процесс выйдет
+# (он сам вернёт режим 0 и закроет поток). Нет NoiseAnd — функция ничего не делает.
+NOISE_DIR=/data/adb/noise-call
+noise_yield() {
+  [ -d "$NOISE_DIR" ] || return 0
+  touch "$NOISE_DIR/yield" 2>/dev/null
+  _i=0
+  while [ -d "$NOISE_DIR/running" ] && [ "$_i" -lt 20 ]; do sleep 0.1; _i=$((_i + 1)); done
+  [ "$_i" -gt 0 ] && log "noise_yield: NoiseAnd освободил линию за $((_i * 100)) мс"
+}
+noise_release() { rm -f "$NOISE_DIR/yield" 2>/dev/null; }
+
 play() { # <wav> <loops>
   wav=$1; loops=${2:-3}
   case "$loops" in ''|*[!0-9]*) loops=3 ;; esac
@@ -113,6 +127,7 @@ play() { # <wav> <loops>
     reply ok "play:already"; return
   fi
   [ -x "$BIN" ] || { stage_bin || { reply err nobin; return; }; }
+  noise_yield
   stop_play
   # devid=0: устройство PAL берёт из активной голосовой сессии.
   "$BIN" "$wav" "$loops" 0 >> "$LOG" 2>&1 &
@@ -411,7 +426,7 @@ handle() {
   log "recv: $line"
   case "$cmd" in
     play)      play "$1" "$2" ;;
-    stop)      stop_play; reply ok stopped ;;
+    stop)      stop_play; noise_release; reply ok stopped ;;
     muteout)   muteout "$1" ;;
     screenoff) screenoff ;;
     blockon)   blockon "$1" ;;
